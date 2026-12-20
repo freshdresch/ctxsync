@@ -19,6 +19,12 @@ go get github.com/freshdresch/ctxsync
 | [`Barrier`](docs/barrier.md) | A fixed number of goroutines that wait for each other, round after round. | None |
 | [`Future`](docs/future.md) | A value and an error that one goroutine produces and others wait for. | A value plus a channel you close once |
 
+## Polling before you block
+
+The package [`spinwait`](docs/spinwait.md) makes a limited number of checks before your code blocks.
+It helps when another running goroutine is about to finish, such as at the end of a short lock
+hold. Its waits take no context.
+
 ## Example
 
 ```go
